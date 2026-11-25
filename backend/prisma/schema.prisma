@@ -1,0 +1,573 @@
+// SAMUEL EDUCATION HUB
+// MySQL schema managed by Prisma ORM.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum AdminRole {
+  ADMIN
+}
+
+enum Section {
+  GENERAL
+  TVET
+  SCIENCE
+  PRIMARY
+  SECONDARY
+  TTC
+}
+
+enum CommentStatus {
+  PENDING
+  APPROVED
+  HIDDEN
+}
+
+enum ContactStatus {
+  NEW
+  READ
+  ARCHIVED
+}
+
+model Admin {
+  id                 String              @id @default(cuid())
+  name               String              @default("Administrator")
+  email              String              @unique
+  passwordHash       String
+  role               AdminRole           @default(ADMIN)
+  mustChangePassword Boolean             @default(true)
+  lastLoginAt        DateTime?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  activityLogs       AdminActivityLog[]
+
+  @@index([email])
+}
+
+model Category {
+  id             String             @id @default(cuid())
+  name           String
+  slug           String             @unique
+  description    String?            @db.Text
+  type           String?            @default("GENERAL")
+  icon           String?
+  sortOrder      Int                @default(0)
+  isActive       Boolean            @default(true)
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  books          Book[]
+  notes          Note[]
+  pastPapers     PastPaper[]
+  assessments    Assessment[]
+  teachingResources TeachingResource[]
+  announcements  Announcement[]
+
+  @@index([type, isActive])
+  @@index([sortOrder])
+}
+
+model EducationLevel {
+  id                String             @id @default(cuid())
+  name              String
+  slug              String             @unique
+  code              String?            @unique
+  description       String?            @db.Text
+  sortOrder         Int                @default(0)
+  isActive          Boolean            @default(true)
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  classes           Class[]
+  subjects          Subject[]
+  books             Book[]
+  notes             Note[]
+  pastPapers        PastPaper[]
+  assessments       Assessment[]
+  teachingResources TeachingResource[]
+
+  @@index([sortOrder])
+}
+
+model Class {
+  id                String             @id @default(cuid())
+  name              String
+  slug              String             @unique
+  description       String?            @db.Text
+  educationLevelId  String?
+  educationLevel    EducationLevel?    @relation(fields: [educationLevelId], references: [id], onDelete: SetNull)
+  sortOrder         Int                @default(0)
+  isActive          Boolean            @default(true)
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  books             Book[]
+  notes             Note[]
+  pastPapers        PastPaper[]
+  assessments       Assessment[]
+  teachingResources TeachingResource[]
+
+  @@index([educationLevelId, sortOrder])
+}
+
+model Subject {
+  id                String             @id @default(cuid())
+  name              String
+  slug              String             @unique
+  code              String?
+  description       String?            @db.Text
+  educationLevelId  String?
+  educationLevel    EducationLevel?    @relation(fields: [educationLevelId], references: [id], onDelete: SetNull)
+  sortOrder         Int                @default(0)
+  isActive          Boolean            @default(true)
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  books             Book[]
+  notes             Note[]
+  pastPapers        PastPaper[]
+  assessments       Assessment[]
+  teachingResources TeachingResource[]
+
+  @@index([educationLevelId, sortOrder])
+}
+
+model Trade {
+  id                String             @id @default(cuid())
+  name              String
+  slug              String             @unique
+  description       String?            @db.Text
+  icon              String?
+  imageUrl          String?
+  sortOrder         Int                @default(0)
+  isActive          Boolean            @default(true)
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  courses           Course[]
+  notes             Note[]
+  pastPapers        PastPaper[]
+  assessments       Assessment[]
+  teachingResources TeachingResource[]
+
+  @@index([isActive, sortOrder])
+}
+
+model Course {
+  id                String             @id @default(cuid())
+  name              String
+  slug              String             @unique
+  code              String?
+  description       String?            @db.Text
+  tradeId           String?
+  trade             Trade?             @relation(fields: [tradeId], references: [id], onDelete: SetNull)
+  ttcProgramId      String?
+  ttcProgram        TTCProgram?        @relation(fields: [ttcProgramId], references: [id], onDelete: SetNull)
+  sortOrder         Int                @default(0)
+  isActive          Boolean            @default(true)
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  modules           Module[]
+  notes             Note[]
+  pastPapers        PastPaper[]
+  assessments       Assessment[]
+  teachingResources TeachingResource[]
+
+  @@index([tradeId])
+  @@index([ttcProgramId])
+}
+
+model Module {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  description String?  @db.Text
+  fileUrl     String?
+  courseId    String?
+  course      Course?  @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([courseId, sortOrder])
+}
+
+model TTCInstitution {
+  id          String       @id @default(cuid())
+  name        String
+  slug        String       @unique
+  location    String?
+  description String?      @db.Text
+  imageUrl    String?
+  website     String?
+  email       String?
+  phone       String?
+  isActive    Boolean      @default(true)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  programs    TTCProgram[]
+
+  @@index([isActive])
+}
+
+model TTCProgram {
+  id            String          @id @default(cuid())
+  name          String
+  slug          String          @unique
+  description   String?         @db.Text
+  institutionId String?
+  institution   TTCInstitution? @relation(fields: [institutionId], references: [id], onDelete: SetNull)
+  sortOrder     Int             @default(0)
+  isActive      Boolean         @default(true)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  courses       Course[]
+
+  @@index([institutionId, sortOrder])
+}
+
+model Book {
+  id               String          @id @default(cuid())
+  title            String
+  slug             String          @unique
+  author           String?
+  description      String          @db.Text
+  categoryId       String?
+  category         Category?       @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  educationLevelId String?
+  educationLevel   EducationLevel? @relation(fields: [educationLevelId], references: [id], onDelete: SetNull)
+  classId          String?
+  class            Class?          @relation(fields: [classId], references: [id], onDelete: SetNull)
+  subjectId        String?
+  subject          Subject?        @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  section          Section         @default(GENERAL)
+  coverImage       String?
+  fileUrl          String?
+  pages            Int?
+  publishedYear    Int?
+  isFeatured       Boolean         @default(false)
+  isPublished      Boolean         @default(true)
+  downloadCount    Int             @default(0)
+  viewCount        Int             @default(0)
+  likeCount        Int             @default(0)
+  watchSeconds     Int             @default(0)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  @@index([section, isPublished])
+  @@index([subjectId])
+  @@index([classId])
+  @@index([educationLevelId])
+  @@index([isFeatured, isPublished])
+  @@index([createdAt])
+  @@index([downloadCount])
+}
+
+model Note {
+  id               String          @id @default(cuid())
+  title            String
+  slug             String          @unique
+  description      String          @db.Text
+  content          String?         @db.LongText
+  categoryId       String?
+  category         Category?       @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  educationLevelId String?
+  educationLevel   EducationLevel? @relation(fields: [educationLevelId], references: [id], onDelete: SetNull)
+  classId          String?
+  class            Class?          @relation(fields: [classId], references: [id], onDelete: SetNull)
+  subjectId        String?
+  subject          Subject?        @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  tradeId          String?
+  trade            Trade?          @relation(fields: [tradeId], references: [id], onDelete: SetNull)
+  courseId         String?
+  course           Course?         @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  section          Section         @default(GENERAL)
+  coverImage       String?
+  fileUrl          String?
+  academicYear     String?
+  isPublished      Boolean         @default(true)
+  downloadCount    Int             @default(0)
+  viewCount        Int             @default(0)
+  likeCount        Int             @default(0)
+  watchSeconds     Int             @default(0)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  @@index([section, isPublished])
+  @@index([subjectId])
+  @@index([classId])
+  @@index([tradeId])
+  @@index([createdAt])
+  @@index([downloadCount])
+}
+
+model PastPaper {
+  id               String          @id @default(cuid())
+  title            String
+  slug             String          @unique
+  description      String?         @db.Text
+  categoryId       String?
+  category         Category?       @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  educationLevelId String?
+  educationLevel   EducationLevel? @relation(fields: [educationLevelId], references: [id], onDelete: SetNull)
+  classId          String?
+  class            Class?          @relation(fields: [classId], references: [id], onDelete: SetNull)
+  subjectId        String?
+  subject          Subject?        @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  tradeId          String?
+  trade            Trade?          @relation(fields: [tradeId], references: [id], onDelete: SetNull)
+  courseId         String?
+  course           Course?         @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  section          Section         @default(GENERAL)
+  examType         String          @default("National Examination")
+  year             Int
+  academicYear     String?
+  paperFileUrl     String?
+  markingGuideUrl  String?
+  isPublished      Boolean         @default(true)
+  downloadCount    Int             @default(0)
+  viewCount        Int             @default(0)
+  likeCount        Int             @default(0)
+  watchSeconds     Int             @default(0)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  @@index([section, year, isPublished])
+  @@index([subjectId])
+  @@index([classId])
+  @@index([tradeId])
+  @@index([examType])
+  @@index([createdAt])
+}
+
+model Assessment {
+  id               String          @id @default(cuid())
+  title            String
+  slug             String          @unique
+  description      String?         @db.Text
+  type             String          @default("Exercise")
+  categoryId       String?
+  category         Category?       @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  educationLevelId String?
+  educationLevel   EducationLevel? @relation(fields: [educationLevelId], references: [id], onDelete: SetNull)
+  classId          String?
+  class            Class?          @relation(fields: [classId], references: [id], onDelete: SetNull)
+  subjectId        String?
+  subject          Subject?        @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  tradeId          String?
+  trade            Trade?          @relation(fields: [tradeId], references: [id], onDelete: SetNull)
+  courseId         String?
+  course           Course?         @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  section          Section         @default(GENERAL)
+  fileUrl          String?
+  markingGuideUrl  String?
+  academicYear     String?
+  isPublished      Boolean         @default(true)
+  downloadCount    Int             @default(0)
+  viewCount        Int             @default(0)
+  likeCount        Int             @default(0)
+  watchSeconds     Int             @default(0)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  @@index([section, isPublished])
+  @@index([type])
+  @@index([subjectId])
+  @@index([classId])
+  @@index([createdAt])
+}
+
+model TeachingResource {
+  id               String          @id @default(cuid())
+  title            String
+  slug             String          @unique
+  description      String?         @db.Text
+  type             String          @default("Lesson Plan")
+  categoryId       String?
+  category         Category?       @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  educationLevelId String?
+  educationLevel   EducationLevel? @relation(fields: [educationLevelId], references: [id], onDelete: SetNull)
+  classId          String?
+  class            Class?          @relation(fields: [classId], references: [id], onDelete: SetNull)
+  subjectId        String?
+  subject          Subject?        @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  tradeId          String?
+  trade            Trade?          @relation(fields: [tradeId], references: [id], onDelete: SetNull)
+  courseId         String?
+  course           Course?         @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  section          Section         @default(GENERAL)
+  fileUrl          String?
+  academicYear     String?
+  isPublished      Boolean         @default(true)
+  downloadCount    Int             @default(0)
+  viewCount        Int             @default(0)
+  likeCount        Int             @default(0)
+  watchSeconds     Int             @default(0)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  @@index([section, isPublished])
+  @@index([type])
+  @@index([createdAt])
+}
+
+model Announcement {
+  id              String     @id @default(cuid())
+  title           String
+  slug            String     @unique
+  excerpt         String?    @db.Text
+  content         String     @db.LongText
+  categoryId      String?
+  category        Category?  @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  imageUrl        String?
+  sourceUrl       String?
+  sourceName      String?
+  publishedAt     DateTime   @default(now())
+  isPublished     Boolean    @default(true)
+  isPinned        Boolean    @default(false)
+  viewCount       Int        @default(0)
+  likeCount       Int        @default(0)
+  watchSeconds    Int        @default(0)
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  @@index([isPublished, publishedAt])
+  @@index([isPinned])
+}
+
+model Service {
+  id           String   @id @default(cuid())
+  title        String
+  slug         String   @unique
+  description  String   @db.Text
+  icon         String?
+  contactEmail String?
+  contactPhone String?
+  linkUrl      String?
+  sortOrder    Int      @default(0)
+  isPublished  Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([isPublished, sortOrder])
+}
+
+model ContentImage {
+  id          String   @id @default(cuid())
+  title       String
+  imageUrl    String
+  altText     String?
+  section     Section  @default(GENERAL)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([section, isPublished])
+}
+
+model Comment {
+  id          String          @id @default(cuid())
+  resourceType String
+  resourceId  String
+  displayName String?
+  message     String          @db.Text
+  status      CommentStatus   @default(PENDING)
+  ipHash      String?
+  userAgent   String?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  reports     CommentReport[]
+
+  @@index([resourceType, resourceId, status])
+  @@index([status, createdAt])
+}
+
+model CommentReport {
+  id        String   @id @default(cuid())
+  commentId String
+  comment   Comment  @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  reason    String   @db.Text
+  ipHash    String?
+  resolved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([resolved, createdAt])
+  @@index([commentId])
+}
+
+model Download {
+  id           String   @id @default(cuid())
+  resourceType String
+  resourceId   String
+  ipHash       String?
+  userAgent    String?
+  createdAt    DateTime @default(now())
+
+  @@index([resourceType, resourceId])
+  @@index([createdAt])
+}
+
+model ResourceLike {
+  id           String   @id @default(cuid())
+  resourceType String
+  resourceId   String
+  visitorKey   String
+  ipHash       String?
+  createdAt    DateTime @default(now())
+
+  @@unique([resourceType, resourceId, visitorKey])
+  @@index([resourceType, resourceId])
+  @@index([createdAt])
+}
+
+model SiteVisit {
+  id        String   @id @default(cuid())
+  pagePath  String
+  sessionId String?
+  referrer  String?
+  ipHash    String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([pagePath])
+  @@index([sessionId])
+}
+
+model ContactMessage {
+  id        String        @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String        @db.Text
+  status    ContactStatus @default(NEW)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model AdminActivityLog {
+  id         String   @id @default(cuid())
+  adminId    String
+  admin      Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  action     String
+  entityType String?
+  entityId   String?
+  details    Json?
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+
+  @@index([adminId, createdAt])
+  @@index([entityType, entityId])
+}
+
+model WebsiteSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String   @db.LongText
+  updatedAt DateTime @updatedAt
+}
