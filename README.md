@@ -40,7 +40,7 @@ frontend/
 ### Prerequisites
 
 - Node.js 20 or newer
-- MySQL 8 or MariaDB 10.6+
+- MySQL 8 or MariaDB 10.4+ (MariaDB 10.4.32 verified locally)
 - npm
 
 ### 1. Create the database
