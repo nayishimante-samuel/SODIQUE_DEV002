@@ -15,7 +15,7 @@ export default function Contact() {
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState('');
   const [error, setError] = useState('');
-  usePageMeta('Contact Us', 'Contact SAMUEL EDUCATION HUB in Kigali, Rwanda.');
+  usePageMeta('Contact Us', 'Contact NesaHub in Kigali, Rwanda.');
 
   const update = (field) => (event) => setForm((current) => ({ ...current, [field]: event.target.value }));
 
@@ -41,7 +41,7 @@ export default function Contact() {
         <div className="container">
           <nav className="breadcrumbs"><Link to="/">Home</Link><span>/</span><span>Contact us</span></nav>
           <span className="eyebrow">We are here to help</span>
-          <h1>Contact SAMUEL EDUCATION HUB</h1>
+          <h1>Contact NesaHub</h1>
           <p>Send a question, suggest a resource, report a problem or ask for educational support.</p>
         </div>
       </div>

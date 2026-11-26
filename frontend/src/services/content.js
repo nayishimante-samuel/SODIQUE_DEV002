@@ -28,7 +28,7 @@ export async function downloadResource(item, format = 'file') {
 
 export async function shareResource(item) {
   const url = window.location.href;
-  const text = `${item.title} — SAMUEL EDUCATION HUB`;
+  const text = `${item.title} — NesaHub`;
   if (navigator.share) {
     await navigator.share({ title: text, text: item.description || text, url });
     return 'shared';

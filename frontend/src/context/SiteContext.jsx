@@ -4,7 +4,7 @@ import api from '../services/api';
 const SiteContext = createContext(null);
 
 const fallbackSettings = {
-  siteName: 'SAMUEL EDUCATION HUB',
+  siteName: 'NesaHub',
   tagline: 'Your Knowledge, Your Future, Your Success.',
   founder: 'Nayishimante Samuel',
   phone: '0781092387',
@@ -12,7 +12,7 @@ const fallbackSettings = {
   contactEmail: 'nayishimantesodique@gmail.com',
   projectName: 'NesaHub',
   portfolioUrl: 'https://nayishimantesamuel.vercel.app',
-  seoTitle: 'NesaHub | SAMUEL EDUCATION HUB',
+  seoTitle: 'NesaHub',
   seoDescription: 'Free educational books, notes, TVET and TTC resources, past papers and teaching materials for Rwanda.'
 };
 

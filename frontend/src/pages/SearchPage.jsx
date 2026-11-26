@@ -16,7 +16,7 @@ export default function SearchPage() {
   const [error, setError] = useState('');
   const [searched, setSearched] = useState(false);
   const activeQuery = params.get('q') || '';
-  usePageMeta(activeQuery ? `Search: ${activeQuery}` : 'Search the library', 'Search books, notes, past papers, TVET and TTC resources across SAMUEL EDUCATION HUB.');
+  usePageMeta(activeQuery ? `Search: ${activeQuery}` : 'Search the library', 'Search books, notes, past papers, TVET and TTC resources across NesaHub.');
 
   const load = async () => {
     const q = params.get('q') || '';

@@ -1,11 +1,11 @@
-# NesaHub — SAMUEL EDUCATION HUB
+# NesaHub
 
 A free, public educational library for Rwanda with a secure administrator dashboard.
 
 - **Public site:** books, notes, TVET notes, science notes, primary/secondary notes, TTC resources, past papers & exams, assessments, teaching resources, announcements, services, about, contact, privacy and terms.
 - **No public account required:** visitors can read, preview PDFs, download, like, comment, share and report comments.
 - **Admin only:** the administrator uploads content from a local computer or an online URL, moderates comments/messages, manages settings and views traffic/revenue reports.
-- **Project name:** `NesaHub` appears in the page title and branding alongside `SAMUEL EDUCATION HUB`.
+- **Branding:** `NesaHub` is the single name used across the public site, browser titles and administrator area.
 
 ## Technology
 

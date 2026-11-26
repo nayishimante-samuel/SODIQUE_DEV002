@@ -9,7 +9,7 @@ import { useSite } from '../context/SiteContext';
 import { LoadingState, ErrorState } from '../components/States';
 
 const defaultSettings = {
-  siteName: 'SAMUEL EDUCATION HUB',
+  siteName: 'NesaHub',
   projectName: 'NesaHub',
   tagline: 'Your Knowledge, Your Future, Your Success.',
   founder: 'Nayishimante Samuel',
@@ -25,7 +25,7 @@ const defaultSettings = {
   instagram: '',
   youtube: '',
   linkedin: '',
-  seoTitle: 'NesaHub | SAMUEL EDUCATION HUB',
+  seoTitle: 'NesaHub',
   seoDescription: '',
   about: '',
   mission: '',
@@ -223,7 +223,7 @@ export default function AdminSettings() {
             <div className="settings-callout">
               <BadgeDollarSign size={17} />
               <p>
-                SAMUEL EDUCATION HUB records page visits and calculates an <strong>estimated</strong> revenue using the RPM you enter.
+                NesaHub records page visits and calculates an <strong>estimated</strong> revenue using the RPM you enter.
                 Actual money is paid only through an approved advertising or payment service, such as Google AdSense.
                 Review the <Link to="/admin/reports">Reports &amp; analytics</Link> page after the library receives traffic.
               </p>

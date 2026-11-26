@@ -17,7 +17,7 @@ export default function Services() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const { settings } = useSite();
-  usePageMeta('Educational Services', 'Educational support services available through SAMUEL EDUCATION HUB.');
+  usePageMeta('Educational Services', 'Educational support services available through NesaHub.');
 
   const load = async () => {
     setLoading(true);
@@ -79,7 +79,7 @@ export default function Services() {
         <div className="contact-cta">
           <div>
             <span className="eyebrow">Need help?</span>
-            <h2>Talk to SAMUEL EDUCATION HUB</h2>
+            <h2>Talk to NesaHub</h2>
             <p>Ask about resources, share a correction, or request educational support. No account is required.</p>
           </div>
           <div className="contact-cta-actions">

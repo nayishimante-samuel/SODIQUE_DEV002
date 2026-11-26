@@ -6,7 +6,7 @@ async function start() {
   try {
     await prisma.$connect();
     app.listen(env.port, () => {
-      console.log(`SAMUEL EDUCATION HUB API listening on port ${env.port} (${env.nodeEnv}).`);
+      console.log(`NesaHub API listening on port ${env.port} (${env.nodeEnv}).`);
       if (!env.cloudinary.enabled) {
         console.log('Cloudinary is not configured. Uploads are stored locally in backend/uploads for development.');
       }

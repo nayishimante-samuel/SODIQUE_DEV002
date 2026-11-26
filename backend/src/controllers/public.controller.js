@@ -490,7 +490,7 @@ const contact = asyncHandler(async (req, res) => {
     }
   });
 
-  res.status(201).json({ success: true, message: 'Your message has been sent. Thank you for contacting SAMUEL EDUCATION HUB.' });
+  res.status(201).json({ success: true, message: 'Your message has been sent. Thank you for contacting NesaHub.' });
 });
 
 const toggleLike = asyncHandler(async (req, res) => {

@@ -2,7 +2,7 @@
   "name": "samuel-education-hub-frontend",
   "version": "1.0.0",
   "private": true,
-  "description": "Public educational library and secure admin dashboard for SAMUEL EDUCATION HUB",
+  "description": "Public educational library and secure admin dashboard for NesaHub",
   "type": "module",
   "scripts": {
     "dev": "vite",

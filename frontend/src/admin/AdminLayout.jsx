@@ -48,7 +48,7 @@ export default function AdminLayout() {
       const config = resourceAdminConfigs[match[1]];
       if (config) return [config.title, `Create, edit, publish and remove ${config.title.toLowerCase()}.`];
     }
-    return ['Administrator', 'Manage SAMUEL EDUCATION HUB content.'];
+    return ['Administrator', 'Manage NesaHub content.'];
   }, [location.pathname]);
 
   const handleLogout = async () => {

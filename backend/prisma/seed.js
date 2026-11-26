@@ -75,13 +75,13 @@ const ttcPrograms = [
 }));
 
 const defaultSettings = {
-  siteName: 'SAMUEL EDUCATION HUB',
+  siteName: 'NesaHub',
   tagline: 'Your Knowledge, Your Future, Your Success.',
   founder: 'Nayishimante Samuel',
   phone: '0781092387',
   location: 'Kigali, Rwanda',
   contactEmail: 'nayishimantesodique@gmail.com',
-  about: 'SAMUEL EDUCATION HUB is a Rwanda-focused digital educational library created to give every student, teacher and institution free access to trustworthy learning materials. From primary lessons to TVET practical guides and teacher training resources, the library brings knowledge into one clean, easy-to-use space.',
+  about: 'NesaHub is a Rwanda-focused digital educational library created to give every student, teacher and institution free access to trustworthy learning materials. From primary lessons to TVET practical guides and teacher training resources, the library brings knowledge into one clean, easy-to-use space.',
   mission: 'To make quality educational resources freely accessible to every learner and teacher in Rwanda.',
   vision: 'A Rwanda where every learner can discover the right knowledge, build skills and create a successful future.',
   facebook: '',
@@ -89,7 +89,7 @@ const defaultSettings = {
   instagram: '',
   youtube: '',
   linkedin: '',
-  seoTitle: 'NesaHub | SAMUEL EDUCATION HUB',
+  seoTitle: 'NesaHub',
   seoDescription: 'Free educational books, notes, TVET and TTC resources, past papers, assessments and teaching materials for students and teachers in Rwanda.',
   projectName: 'NesaHub',
   portfolioUrl: 'https://nayishimantesamuel.vercel.app',

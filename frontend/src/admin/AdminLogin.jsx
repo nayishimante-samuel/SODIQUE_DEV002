@@ -84,7 +84,7 @@ export default function AdminLogin() {
         </p>
         <Link to="/" className="admin-back-link"><ArrowLeft size={14} /> Back to the public library</Link>
       </div>
-      <p className="admin-auth-footer">© 2026 SAMUEL EDUCATION HUB · Secure administrator access</p>
+      <p className="admin-auth-footer">© 2026 NesaHub · Secure administrator access</p>
     </div>
   );
 }

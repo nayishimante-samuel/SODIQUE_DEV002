@@ -47,7 +47,7 @@ app.use('/uploads', express.static(UPLOAD_DIR, {
 }));
 
 app.get('/health', (req, res) => {
-  res.json({ success: true, service: 'SAMUEL EDUCATION HUB API', status: 'healthy' });
+  res.json({ success: true, service: 'NesaHub API', status: 'healthy' });
 });
 
 app.use('/api', globalLimiter, routes);

@@ -5,7 +5,7 @@ export default function ShareButtons({ item, compact = false }) {
   const [copied, setCopied] = useState(false);
   const [notice, setNotice] = useState('');
   const url = typeof window !== 'undefined' ? window.location.href : '';
-  const text = `${item?.title || 'Educational resource'} — SAMUEL EDUCATION HUB`;
+  const text = `${item?.title || 'Educational resource'} — NesaHub`;
 
   const copy = async () => {
     try {

@@ -119,7 +119,7 @@ export default function Footer() {
 
       <div className="container footer-bottom">
         <div className="footer-copyright">
-          <span>© 2026 SAMUEL EDUCATION HUB. All Rights Reserved.</span>
+          <span>© 2026 NesaHub. All Rights Reserved.</span>
           <span>Developed by Nayishimante Samuel.</span>
         </div>
         <div className="footer-legal">

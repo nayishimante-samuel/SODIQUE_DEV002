@@ -6,7 +6,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 const defaults = {
   privacy: {
     title: 'Privacy Policy',
-    intro: 'SAMUEL EDUCATION HUB respects the privacy of every visitor. This policy explains what information the library collects and how it is used.',
+    intro: 'NesaHub respects the privacy of every visitor. This policy explains what information the library collects and how it is used.',
     sections: [
       ['Information we collect', 'You can browse, read, download and share resources without creating an account. If you submit a comment or contact message, we collect the name (optional for comments), email address, message content and basic technical information needed to protect the service from spam and abuse.'],
       ['How information is used', 'Contact details are used only to respond to your message. Comments are used to support discussion around educational resources and are reviewed by the administrator before publication. Download statistics are recorded in aggregate to help improve the library.'],
@@ -17,7 +17,7 @@ const defaults = {
   },
   terms: {
     title: 'Terms of Use',
-    intro: 'By using SAMUEL EDUCATION HUB you agree to use the library responsibly and respectfully. These terms apply to all visitors.',
+    intro: 'By using NesaHub you agree to use the library responsibly and respectfully. These terms apply to all visitors.',
     sections: [
       ['Educational use', 'Resources are provided for learning, revision and teaching support. You may read, download and share resources for educational purposes. Do not sell library content or claim it as your own where authorship or source is identified.'],
       ['Comments and reports', 'Comments must be relevant, respectful and free from spam, abuse, personal data or unlawful content. The administrator may approve, hide or delete any comment. Visitors may report inappropriate comments.'],
@@ -45,7 +45,7 @@ export default function StaticPage({ type }) {
         </div>
       </div>
       <div className="container legal-content page-block">
-        <div className="legal-notice"><ShieldCheck size={18} /><span>This page applies to the public SAMUEL EDUCATION HUB library and its secure administrator area.</span></div>
+        <div className="legal-notice"><ShieldCheck size={18} /><span>This page applies to the public NesaHub library and its secure administrator area.</span></div>
         {customContent ? (
           <div className="rich-content" dangerouslySetInnerHTML={{ __html: customContent }} />
         ) : (

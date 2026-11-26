@@ -9,9 +9,9 @@ export function useDebounce(value, delay = 400) {
 export function usePageMeta(title, description) {
   useEffect(() => {
     if (title) {
-      const branded = /nesahub|samuel education hub/i.test(title);
-      document.title = branded ? title : `${title} | NesaHub — SAMUEL EDUCATION HUB`;
-    } else document.title = 'NesaHub | SAMUEL EDUCATION HUB';
+      const branded = /nesahub/i.test(title);
+      document.title = branded ? title : `${title} | NesaHub`;
+    } else document.title = 'NesaHub';
     if (description) {
       let element = document.querySelector('meta[name="description"]');
       if (!element) {

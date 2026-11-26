@@ -400,7 +400,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="Support for learning"
             title="Educational services"
-            description="Useful academic services available through SAMUEL EDUCATION HUB."
+            description="Useful academic services available through NesaHub."
             link="/services"
           />
           {data.services?.length ? (

@@ -8,7 +8,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function About() {
   const { settings } = useSite();
-  usePageMeta('About Us', settings.seoDescription || 'About SAMUEL EDUCATION HUB and its founder Nayishimante Samuel.');
+  usePageMeta('About Us', settings.seoDescription || 'About NesaHub and its founder Nayishimante Samuel.');
 
   const offer = [
     { icon: BookOpen, title: 'Books & notes', text: 'A growing library of curriculum-aligned learning materials.' },
@@ -28,7 +28,7 @@ export default function About() {
             <span className="eyebrow">Our story</span>
             <h1>Education should be open to everyone.</h1>
             <p>
-              SAMUEL EDUCATION HUB is a Rwanda-focused digital library built to remove barriers
+              NesaHub is a Rwanda-focused digital library built to remove barriers
               between learners and quality educational resources. It brings books, notes, past papers,
               TVET materials and teacher training resources into one simple, welcoming place.
             </p>
@@ -115,7 +115,7 @@ export default function About() {
         <div className="about-access-panel">
           <div className="access-flag"><i /><i /><i /></div>
           <strong>Your Knowledge.<br />Your Future.<br />Your Success.</strong>
-          <span>— SAMUEL EDUCATION HUB</span>
+          <span>— NesaHub</span>
         </div>
       </section>
     </div>

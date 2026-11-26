@@ -21,7 +21,7 @@ export function AnnouncementsPage() {
   const [error, setError] = useState('');
   const [query, setQuery] = useState(params.get('q') || '');
   const page = Number(params.get('page') || 1);
-  usePageMeta('Announcements', 'Official educational announcements from SAMUEL EDUCATION HUB.');
+  usePageMeta('Announcements', 'Official educational announcements from NesaHub.');
 
   const load = async () => {
     setLoading(true);
@@ -73,7 +73,7 @@ export function AnnouncementsPage() {
           <div className="empty-state">
             <span className="empty-icon"><Megaphone size={27} /></span>
             <h3>No announcements published yet</h3>
-            <p>Official updates from SAMUEL EDUCATION HUB will appear here once published by the administrator.</p>
+            <p>Official updates from NesaHub will appear here once published by the administrator.</p>
             <Link to="/" className="btn btn-outline btn-sm">Back to the library</Link>
           </div>
         ) : (

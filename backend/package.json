@@ -2,7 +2,7 @@
   "name": "samuel-education-hub-backend",
   "version": "1.0.0",
   "private": true,
-  "description": "Secure REST API for SAMUEL EDUCATION HUB",
+  "description": "Secure REST API for NesaHub",
   "main": "src/server.js",
   "scripts": {
     "dev": "nodemon src/server.js",

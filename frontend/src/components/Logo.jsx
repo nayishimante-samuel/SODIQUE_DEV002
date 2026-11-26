@@ -7,15 +7,17 @@ export default function Logo({ light = false, compact = false, linked = true }) 
 
   const content = (
     <span className={`brand ${light ? 'brand-light' : ''} ${compact ? 'brand-compact' : ''}`}>
-      <img src={logoSrc} alt="Samuel Education Hub logo" className="brand-mark" width="48" height="48" />
+      <img src={logoSrc} alt="NesaHub logo" className="brand-mark" width="48" height="48" />
       <span className="brand-copy">
-        <strong>{settings.siteName || 'SAMUEL EDUCATION HUB'}</strong>
+        <strong>{settings.siteName || 'NesaHub'}</strong>
         {!compact && <small>{settings.tagline || 'Your Knowledge, Your Future, Your Success.'}</small>}
-        <span className="brand-project">{settings.projectName || 'NesaHub'}</span>
+        {settings.projectName && settings.projectName.toLowerCase() !== (settings.siteName || 'NesaHub').toLowerCase() && (
+          <span className="brand-project">{settings.projectName}</span>
+        )}
       </span>
     </span>
   );
 
   if (!linked) return content;
-  return <Link to="/" className="brand-link" aria-label="Samuel Education Hub home">{content}</Link>;
+  return <Link to="/" className="brand-link" aria-label="NesaHub home">{content}</Link>;
 }
