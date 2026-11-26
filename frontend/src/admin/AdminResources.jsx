@@ -55,6 +55,14 @@ function currentImage(item, field) {
   return item[field.name] || '';
 }
 
+function publicItemLink(config, item) {
+  if (!config?.publicPath) return null;
+  if (config.noSlugLink) return config.publicPath;
+  const identifier = item.slug || item.id;
+  if (!identifier) return config.publicPath;
+  return `${config.publicPath.replace(/\/$/, '')}/${encodeURIComponent(String(identifier))}`;
+}
+
 function AdminResourceForm({ config, item, meta, onClose, onSaved }) {
   const [form, setForm] = useState(() => initialForm(config, item));
   const [uploads, setUploads] = useState({});
@@ -86,7 +94,7 @@ function AdminResourceForm({ config, item, meta, onClose, onSaved }) {
         if (field.type === 'file') {
           if (uploads[field.uploadKey]) body.append(field.uploadKey, uploads[field.uploadKey]);
           const linkValue = form[field.name];
-          if (linkValue) body.append(field.name, linkValue);
+          body.append(field.name, linkValue || '');
           continue;
         }
         const value = form[field.name];
@@ -175,9 +183,19 @@ function AdminResourceForm({ config, item, meta, onClose, onSaved }) {
                       <div className="admin-file-field">
                         <label className="file-drop">
                           <Upload size={17} />
-                          <span>{fileSelected ? fileSelected.name : 'Choose file'}</span>
-                          <input type="file" accept={field.accept} onChange={(event) => handleFile(field, event.target.files?.[0])} />
+                          <span>{fileSelected ? fileSelected.name : 'Choose file from this computer'}</span>
+                          <input id={`field-${field.name}`} type="file" accept={field.accept} onChange={(event) => handleFile(field, event.target.files?.[0])} />
                         </label>
+                        <div className="file-url-field">
+                          <label className="file-url-label" htmlFor={`link-${field.name}`}>Or paste an online link</label>
+                          <input
+                            id={`link-${field.name}`}
+                            type="url"
+                            placeholder="https://example.com/file.pdf"
+                            value={value || ''}
+                            onChange={(event) => setValue(field.name, event.target.value)}
+                          />
+                        </div>
                         {existingImage && field.accept?.startsWith('image') && (
                           <div className="existing-image-preview">
                             <img src={existingImage} alt="Current upload" />
@@ -373,6 +391,7 @@ export default function AdminResources() {
                   const title = item.title || item.name;
                   const context = item.subject?.name || item.trade?.name || item.location || item.course?.name || item.type || item.section || '—';
                   const published = statusField === 'isPublished' ? item.isPublished : item.isActive;
+                  const viewLink = publicItemLink(config, item);
                   return (
                     <tr key={item.id}>
                       <td>
@@ -394,10 +413,11 @@ export default function AdminResources() {
                       <td><span className="table-date">{formatDate(item.createdAt)}</span></td>
                       <td>
                         <div className="table-actions">
-                          {config.publicPath && (
+                          {viewLink && (
                             <Link
-                              to={config.publicPath + (item.slug ? `/${item.slug}` : '')}
+                              to={viewLink}
                               target="_blank"
+                              rel="noreferrer"
                               title="View on public site"
                               className="icon-action"
                             >

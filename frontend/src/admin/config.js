@@ -29,6 +29,7 @@ const fileField = {
   name: 'fileUrl', label: 'PDF document', type: 'file', accept: 'application/pdf', uploadKey: 'file',
   help: 'Upload a PDF up to 25 MB, or paste an online PDF link (Cloudinary, Dropbox, Google Drive, your website). Local uploads are used when both are provided.'
 };
+const paperFileField = { name: 'paperFileUrl', label: 'Examination PDF', type: 'file', accept: 'application/pdf', uploadKey: 'file', help: 'Upload a PDF up to 25 MB, or paste an online PDF link. Local uploads are used when both are provided.' };
 const guideField = { name: 'markingGuideUrl', label: 'Marking guide (PDF)', type: 'file', accept: 'application/pdf', uploadKey: 'markingGuide', help: 'Optional marking guide. Upload a PDF or paste an online PDF link.' };
 
 export const resourceAdminConfigs = {
@@ -72,7 +73,7 @@ export const resourceAdminConfigs = {
       { name: 'year', label: 'Examination year', type: 'number', required: true, placeholder: '2025' },
       { name: 'description', label: 'Description', type: 'textarea', col: 2 },
       { name: 'academicYear', label: 'Academic year', type: 'text', placeholder: 'e.g. 2025–2026' },
-      fileField, guideField,
+      paperFileField, guideField,
       publishedField
     ]
   },

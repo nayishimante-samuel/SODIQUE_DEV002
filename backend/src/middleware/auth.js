@@ -46,6 +46,31 @@ async function authenticateAdmin(req, res, next) {
   }
 }
 
+async function optionalAdmin(req, res, next) {
+  const token = getToken(req);
+  if (!token) return next();
+
+  try {
+    const payload = jwt.verify(token, env.jwtSecret);
+    const admin = await prisma.admin.findUnique({
+      where: { id: payload.sub },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        mustChangePassword: true,
+        lastLoginAt: true
+      }
+    });
+    if (admin && admin.role === 'ADMIN') req.admin = admin;
+  } catch {
+    // An expired or invalid cookie simply means the visitor is not signed in.
+  }
+
+  return next();
+}
+
 function requireAdmin(req, res, next) {
   if (!req.admin || req.admin.role !== 'ADMIN') {
     return res.status(403).json({ success: false, code: 'FORBIDDEN', message: 'Administrator access required.' });
@@ -81,6 +106,7 @@ function clearAuthCookie(res) {
 
 module.exports = {
   authenticateAdmin,
+  optionalAdmin,
   requireAdmin,
   setAuthCookie,
   clearAuthCookie,

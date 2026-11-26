@@ -83,6 +83,14 @@ const me = asyncHandler(async (req, res) => {
   res.json({ success: true, admin: publicAdmin(req.admin) });
 });
 
+const status = asyncHandler(async (req, res) => {
+  res.json({
+    success: true,
+    authenticated: Boolean(req.admin),
+    admin: req.admin ? publicAdmin(req.admin) : null
+  });
+});
+
 const changePassword = asyncHandler(async (req, res) => {
   const data = passwordSchema.parse(req.body);
 
@@ -137,4 +145,4 @@ const logout = asyncHandler(async (req, res) => {
   res.json({ success: true, message: 'Signed out.' });
 });
 
-module.exports = { login, me, changePassword, logout, publicAdmin };
+module.exports = { login, me, status, changePassword, logout, publicAdmin };

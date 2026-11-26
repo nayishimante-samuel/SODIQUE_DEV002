@@ -49,6 +49,7 @@ export function SiteProvider({ children }) {
 
   const value = useMemo(() => ({
     ...meta,
+    meta,
     settings: { ...fallbackSettings, ...(meta.settings || {}) },
     loading,
     refresh

@@ -9,9 +9,10 @@ export function AuthProvider({ children }) {
 
   const refresh = useCallback(async () => {
     try {
-      const response = await api.get('/auth/me');
-      setAdmin(response.data.admin);
-      return response.data.admin;
+      const response = await api.get('/auth/status');
+      const nextAdmin = response.data.admin || null;
+      setAdmin(nextAdmin);
+      return nextAdmin;
     } catch {
       setAdmin(null);
       return null;

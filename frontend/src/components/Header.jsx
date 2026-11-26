@@ -11,6 +11,7 @@ function buildNav(meta) {
   const science = (meta.subjects || []).filter((subject) => scienceNames.includes(subject.name));
   const primary = (meta.classes || []).filter((item) => /^P[1-6]$/i.test(item.name));
   const secondary = (meta.classes || []).filter((item) => /^S[1-6]$/i.test(item.name));
+  const oLevelClass = secondary.find((item) => /^S3$/i.test(item.name));
   const ttcPrograms = (meta.ttcPrograms || []).slice(0, 9);
 
   return [
@@ -67,7 +68,7 @@ function buildNav(meta) {
       label: 'Past Papers & Exams',
       to: '/past-papers',
       columns: [
-        { heading: 'Examination level', links: [{ label: 'Primary', to: '/past-papers?section=PRIMARY' }, { label: 'O-Level', to: '/past-papers?section=SECONDARY&class=S3' }, { label: 'A-Level', to: '/past-papers?section=SECONDARY' }, { label: 'TVET', to: '/past-papers?section=TVET' }, { label: 'TTC', to: '/past-papers?section=TTC' }] },
+        { heading: 'Examination level', links: [{ label: 'Primary', to: '/past-papers?section=PRIMARY' }, { label: 'O-Level', to: `/past-papers?section=SECONDARY${oLevelClass ? `&class=${oLevelClass.id}` : ''}` }, { label: 'A-Level', to: '/past-papers?section=SECONDARY' }, { label: 'TVET', to: '/past-papers?section=TVET' }, { label: 'TTC', to: '/past-papers?section=TTC' }] },
         { heading: 'Paper types', links: [{ label: 'National examinations', to: '/past-papers?examType=National%20Examination' }, { label: 'Mock examinations', to: '/past-papers?examType=Mock%20Examination' }, { label: 'Marking guides', to: '/past-papers?sort=latest' }] }
       ]
     },

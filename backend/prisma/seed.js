@@ -123,22 +123,24 @@ async function main() {
     throw new Error('ADMIN_INITIAL_PASSWORD must contain at least 10 characters.');
   }
 
-  const existingAdmin = await prisma.admin.findUnique({ where: { email: adminEmail } });
-  if (!existingAdmin) {
-    const passwordHash = await bcrypt.hash(initialPassword, 12);
-    await prisma.admin.create({
-      data: {
-        name: adminName,
-        email: adminEmail,
-        passwordHash,
-        role: 'ADMIN',
-        mustChangePassword: true
-      }
-    });
-    console.log('Initial administrator created. The temporary password is not logged.');
-  } else {
-    console.log('Administrator already exists; password was not changed.');
-  }
+  const passwordHash = await bcrypt.hash(initialPassword, 12);
+  await prisma.admin.upsert({
+    where: { email: adminEmail },
+    update: {
+      name: adminName,
+      passwordHash,
+      role: 'ADMIN',
+      mustChangePassword: false
+    },
+    create: {
+      name: adminName,
+      email: adminEmail,
+      passwordHash,
+      role: 'ADMIN',
+      mustChangePassword: false
+    }
+  });
+  console.log('Administrator is ready. The configured password is active and no forced password change is required.');
 
   for (const category of categories) {
     await prisma.category.upsert({

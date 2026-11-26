@@ -31,19 +31,11 @@ function AdminAccess() {
     }
   };
 
-  const handleKeyDown = (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      activate();
-    }
-  };
-
   return (
     <button
       type="button"
       className="footer-admin"
       onClick={activate}
-      onKeyDown={handleKeyDown}
       aria-label="Administrator access. Click four times, or press Enter four times, to open the secure admin sign-in."
       title="Site administration"
     >
