@@ -15,6 +15,7 @@ import AdminLogin from './admin/AdminLogin';
 import AdminChangePassword from './admin/AdminChangePassword';
 import AdminLayout from './admin/AdminLayout';
 import Dashboard from './admin/Dashboard';
+import AdminShowcase from './admin/AdminShowcase';
 import AdminResources from './admin/AdminResources';
 import AdminComments from './admin/AdminComments';
 import AdminCommentReports from './admin/AdminCommentReports';
@@ -76,6 +77,36 @@ export default function App() {
         <Route path="/admin/change-password" element={<RequireAdmin allowPasswordChange><AdminChangePassword /></RequireAdmin>} />
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<Dashboard />} />
+
+          <Route path="manage/books" element={<AdminShowcase page="books" />} />
+          <Route path="manage/notes" element={<AdminShowcase page="notes" />} />
+          <Route path="manage/past-papers" element={<AdminShowcase page="papers" />} />
+          <Route path="manage/announcements" element={<AdminShowcase page="announcements" />} />
+          <Route path="manage/tvet" element={<AdminShowcase page="tvet" />} />
+          <Route path="manage/science" element={<AdminShowcase page="science" />} />
+          <Route path="manage/primary" element={<AdminShowcase page="primary" />} />
+          <Route path="manage/secondary" element={<AdminShowcase page="secondary" />} />
+          <Route path="manage/ttc" element={<AdminShowcase page="ttc" />} />
+          <Route path="manage/assessments" element={<AdminShowcase page="assessments" />} />
+          <Route path="manage/teaching-resources" element={<AdminShowcase page="teaching-resources" />} />
+          <Route path="manage/comments" element={<AdminShowcase page="comments" />} />
+          <Route path="manage/likes-analytics" element={<AdminShowcase page="likes-analytics" />} />
+          <Route path="manage/download-analytics" element={<AdminShowcase page="download-analytics" />} />
+          <Route path="manage/watch-time-analytics" element={<AdminShowcase page="watch-time-analytics" />} />
+          <Route path="manage/visitor-analytics" element={<AdminShowcase page="visitor-analytics" />} />
+          <Route path="manage/categories" element={<AdminShowcase page="categories" />} />
+          <Route path="manage/website-settings" element={<AdminShowcase page="website-settings" />} />
+          <Route path="manage/profile" element={<AdminShowcase page="profile" />} />
+
+          <Route path="advertising" element={<AdminShowcase page="advertising" />} />
+          <Route path="advertising/adsense" element={<AdminShowcase page="adsense" />} />
+          <Route path="advertising/placements" element={<AdminShowcase page="placements" />} />
+          <Route path="advertising/direct" element={<AdminShowcase page="direct" />} />
+          <Route path="advertising/sponsored" element={<AdminShowcase page="sponsored" />} />
+          <Route path="advertising/sponsorships" element={<AdminShowcase page="sponsorships" />} />
+          <Route path="advertising/revenue" element={<AdminShowcase page="revenue" />} />
+          <Route path="advertising/settings" element={<AdminShowcase page="ad-settings" />} />
+
           <Route path="content/:resourceType" element={<AdminResources />} />
           <Route path="comments" element={<AdminComments />} />
           <Route path="comment-reports" element={<AdminCommentReports />} />

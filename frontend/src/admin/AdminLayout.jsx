@@ -1,48 +1,53 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
-  BarChart3, BookMarked, BookOpen, ClipboardCheck, ExternalLink, FileStack,
-  FileText, Flag, GraduationCap, Images, Landmark, Layers3, LayoutDashboard,
-  ListChecks, LogOut, Mail, Megaphone, Menu, MessageSquare, School, Settings,
-  Sparkles, Tags, Users, Wrench, X, ShieldCheck
+  BadgeDollarSign, Bell, BookOpen, ChevronDown, ChevronRight, ClipboardCheck,
+  Download, Eye, FileStack, FileText, FlaskConical, Globe2, GraduationCap,
+  Heart, Layers3, LayoutDashboard, LogOut, Megaphone, Menu, MessageSquare,
+  PieChart, PlayCircle, Presentation, School, Settings, ShieldCheck, Tags,
+  UserRound, Wrench, X
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import Logo from '../components/Logo';
-import { adminNav, resourceAdminConfigs } from './config';
+import { resourceAdminConfigs } from './config';
+import { adminPageTitles, premiumAdminLogout, premiumAdminNav } from './adminPages';
 import { RequireAdmin } from './AdminGuards';
 
 const iconMap = {
-  LayoutDashboard, BookOpen, FileText, FileStack, ClipboardCheck, Presentation: ClipboardCheck,
-  Megaphone, Sparkles, Wrench, ListChecks, Layers3, Landmark, GraduationCap, School,
-  Users, BookMarked, Tags, Images, MessageSquare, Flag, Mail, Settings, BarChart3
+  LayoutDashboard, BookOpen, FileText, FileStack, Megaphone, Wrench,
+  FlaskConical, GraduationCap, School, Presentation, ClipboardCheck, Layers3,
+  MessageSquare, Heart, Download, PlayCircle, Eye, Tags, Settings, Globe2,
+  BadgeDollarSign, PieChart, UserRound, LogOut
 };
 
-const pageTitles = {
-  '/admin': ['Dashboard overview', 'A clear view of the library and its activity.'],
-  '/admin/comments': ['Comment moderation', 'Review, approve, hide or delete public comments.'],
-  '/admin/comment-reports': ['Reported comments', 'Review reports submitted by library visitors.'],
-  '/admin/messages': ['Contact messages', 'Read and manage messages from the public contact form.'],
-  '/admin/settings': ['Website settings', 'Manage site identity, contact information, SEO and public content.'],
-  '/admin/reports': ['Reports & analytics', 'Download statistics, popular resources and CSV exports.']
-};
-
-function AdminNavIcon({ name }) {
+function NavIcon({ name, size = 18 }) {
   const Icon = iconMap[name] || BookOpen;
-  return <Icon size={17} />;
+  return <Icon size={size} />;
 }
 
 export default function AdminLayout() {
   const { admin, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
-  const [open, setOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const profileRef = useRef(null);
 
   useEffect(() => {
-    setOpen(false);
+    setDrawerOpen(false);
+    setProfileOpen(false);
   }, [location.pathname]);
 
+  useEffect(() => {
+    const closeProfile = (event) => {
+      if (profileRef.current && !profileRef.current.contains(event.target)) setProfileOpen(false);
+    };
+    document.addEventListener('mousedown', closeProfile);
+    return () => document.removeEventListener('mousedown', closeProfile);
+  }, []);
+
   const pageInfo = useMemo(() => {
-    if (pageTitles[location.pathname]) return pageTitles[location.pathname];
+    if (adminPageTitles[location.pathname]) return adminPageTitles[location.pathname];
     const match = location.pathname.match(/^\/admin\/content\/([^/]+)$/);
     if (match) {
       const config = resourceAdminConfigs[match[1]];
@@ -52,76 +57,120 @@ export default function AdminLayout() {
   }, [location.pathname]);
 
   const handleLogout = async () => {
+    setProfileOpen(false);
     await logout();
     navigate('/admin/login', { replace: true });
   };
 
+  const handleCollapse = () => {
+    if (window.matchMedia('(max-width: 1100px)').matches) setDrawerOpen(true);
+    else setCollapsed((value) => !value);
+  };
+
+  const displayName = admin?.name || 'Nayishimante Samuel';
+
   return (
     <RequireAdmin>
-      <div className="admin-shell">
-        <aside className={`admin-sidebar ${open ? 'open' : ''}`}>
-          <div className="admin-sidebar-brand">
-            <Logo light compact />
-            <button type="button" className="admin-sidebar-close" onClick={() => setOpen(false)} aria-label="Close dashboard menu"><X size={20} /></button>
+      <div className={`premium-admin-shell ${collapsed ? 'sidebar-collapsed' : ''}`}>
+        <aside className={`premium-sidebar ${drawerOpen ? 'drawer-open' : ''}`} aria-label="Administrator sidebar">
+          <div className="premium-sidebar-brand">
+            <span className="premium-brand-mark">
+              <BookOpen size={21} />
+              <GraduationCap size={15} className="premium-brand-cap" />
+            </span>
+            <div className="premium-brand-copy">
+              <strong>NESAHUB</strong>
+              <small>Admin Panel</small>
+            </div>
+            <button type="button" className="premium-sidebar-close" onClick={() => setDrawerOpen(false)} aria-label="Close navigation"><X size={19} /></button>
           </div>
-          <div className="admin-sidebar-role">
-            <span><ShieldCheck size={14} /> Secure administrator</span>
-            <small>Nayishimante Samuel</small>
+
+          <div className="premium-sidebar-status">
+            <span className="premium-status-dot" />
+            <span>Library online</span>
+            <small>Secure admin</small>
           </div>
-          <nav className="admin-nav" aria-label="Administrator navigation">
-            {adminNav.map((group, index) => (
-              group.to ? (
-                <NavLink
-                  key={group.to}
-                  to={group.to}
-                  end={group.end}
-                  className={({ isActive }) => `admin-nav-item ${isActive ? 'active' : ''}`}
-                >
-                  <AdminNavIcon name={group.icon} /> {group.label}
-                </NavLink>
-              ) : (
-                <div className="admin-nav-group" key={group.label || index}>
-                  <span className="admin-nav-heading">{group.label}</span>
-                  {group.items.map((item) => (
-                    <NavLink
-                      key={item.to}
-                      to={item.to}
-                      className={({ isActive }) => `admin-nav-item ${isActive ? 'active' : ''}`}
-                    >
-                      <AdminNavIcon name={item.icon} /> {item.label}
-                    </NavLink>
-                  ))}
-                </div>
-              )
+
+          <nav className="premium-sidebar-nav" aria-label="Administrator navigation">
+            {premiumAdminNav.map((section) => (
+              <div className="premium-nav-section" key={section.label}>
+                <span className="premium-nav-label">{section.label}</span>
+                {section.items.map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.end}
+                    title={item.label}
+                    className={({ isActive }) => `premium-nav-item ${isActive ? 'active' : ''}`}
+                  >
+                    <NavIcon name={item.icon} />
+                    <span>{item.label}</span>
+                  </NavLink>
+                ))}
+              </div>
             ))}
           </nav>
-          <div className="admin-sidebar-footer">
-            <Link to="/" target="_blank" rel="noreferrer" className="admin-public-link">
-              <ExternalLink size={15} /> View public website
+
+          <div className="premium-sidebar-footer">
+            <button type="button" className="premium-nav-item premium-logout" onClick={handleLogout} title={premiumAdminLogout.label}>
+              <NavIcon name={premiumAdminLogout.icon} />
+              <span>{premiumAdminLogout.label}</span>
+            </button>
+            <Link to="/" target="_blank" rel="noreferrer" className="premium-public-link">
+              <Globe2 size={15} />
+              <span>View public site</span>
             </Link>
-            <div className="admin-account">
-              <span className="admin-avatar">{(admin?.name || 'A').slice(0, 1)}</span>
-              <div><strong>{admin?.name || 'Administrator'}</strong><small>{admin?.email}</small></div>
-              <button type="button" onClick={handleLogout} title="Sign out" aria-label="Sign out"><LogOut size={16} /></button>
-            </div>
           </div>
         </aside>
 
-        {open && <button type="button" className="admin-overlay" onClick={() => setOpen(false)} aria-label="Close dashboard menu" />}
+        {drawerOpen && (
+          <button type="button" className="premium-drawer-overlay" onClick={() => setDrawerOpen(false)} aria-label="Close navigation" />
+        )}
 
-        <div className="admin-main">
-          <header className="admin-topbar">
-            <button type="button" className="admin-menu-btn" onClick={() => setOpen(true)} aria-label="Open dashboard menu"><Menu size={21} /></button>
-            <div>
-              <h1>{pageInfo[0]}</h1>
-              <p>{pageInfo[1]}</p>
+        <div className="premium-admin-main">
+          <header className="premium-topbar">
+            <div className="premium-topbar-left">
+              <button type="button" className="premium-collapse-btn" onClick={handleCollapse} aria-label="Toggle sidebar">
+                {collapsed ? <ChevronRight size={19} /> : <Menu size={19} />}
+              </button>
+              <div className="premium-breadcrumb" aria-label="Breadcrumb">
+                <Link to="/admin">Dashboard</Link>
+                {location.pathname !== '/admin' && (
+                  <>
+                    <ChevronRight size={13} />
+                    <span>{pageInfo[0]}</span>
+                  </>
+                )}
+              </div>
             </div>
-            <div className="admin-topbar-actions">
-              <span className="admin-live"><i /> Library online</span>
-              <Link to="/" target="_blank" className="admin-topbar-link"><ExternalLink size={14} /> Public site</Link>
+
+            <div className="premium-topbar-right">
+              <button type="button" className="premium-icon-btn" aria-label="Notifications">
+                <Bell size={18} />
+                <i />
+              </button>
+              <div className="premium-profile-wrap" ref={profileRef}>
+                <button type="button" className="premium-profile-trigger" onClick={() => setProfileOpen((value) => !value)}>
+                  <span className="premium-avatar">NS</span>
+                  <span className="premium-profile-copy">
+                    <strong>{displayName}</strong>
+                    <small>Administrator</small>
+                  </span>
+                  <ChevronDown size={15} className={profileOpen ? 'rotated' : ''} />
+                </button>
+                {profileOpen && (
+                  <div className="premium-profile-menu">
+                    <Link to="/admin/manage/profile"><UserRound size={15} /> Admin profile</Link>
+                    <Link to="/admin/change-password"><ShieldCheck size={15} /> Change password</Link>
+                    <Link to="/admin/manage/website-settings"><Settings size={15} /> Website settings</Link>
+                    <button type="button" onClick={handleLogout}><LogOut size={15} /> Sign out</button>
+                  </div>
+                )}
+              </div>
             </div>
           </header>
-          <main className="admin-content">
+
+          <main className="premium-admin-content">
             <Outlet />
           </main>
         </div>
